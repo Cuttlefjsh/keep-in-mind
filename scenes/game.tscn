@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://7tfoy0ql7sf5"]
+
+[ext_resource type="Script" uid="uid://c4csje3k665vl" path="res://scripts/Game.gd" id="1_gee14"]
+[ext_resource type="Texture2D" uid="uid://cpuu2gm2lg7u5" path="res://art/bl123ack.png.png" id="2_0tnpc"]
+[ext_resource type="Script" uid="uid://blx231xwqe32p" path="res://scenes/Сamera2d.gd" id="2_dinhu"]
+[ext_resource type="PackedScene" uid="uid://ja1xgkr3nn62" path="res://scenes/hud.tscn" id="3_0tnpc"]
+[ext_resource type="Script" uid="uid://bqdg5o80bmvv3" path="res://scripts/StartMenu.gd" id="4_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bvabmynraa663" path="res://art/KEEP IN MIND V5.png" id="5_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://cv7jtyvgy5h7x" path="res://art/IN.png" id="6_kvuet"]
+[ext_resource type="Texture2D" uid="uid://b1fyrkufgr1jy" path="res://art/3-1.png" id="7_trtic"]
+[ext_resource type="Texture2D" uid="uid://pl7h3j56mpea" path="res://art/back_hovered.png" id="9_vtaks"]
+[ext_resource type="FontFile" uid="uid://dlv7xmud66vuo" path="res://fonts/Righteous-Regular.ttf" id="10_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bugyrnj2m42cd" path="res://art/3-2.png" id="10_vtaks"]
+[ext_resource type="Theme" uid="uid://nwrxpaas3i5i" path="res://new_theme.tres" id="11_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://difvo2glkhfhv" path="res://art/background.png" id="13_trtic"]
+[ext_resource type="Texture2D" uid="uid://dd3vq82lygc1s" path="res://art/blueEyeBluePrint.png" id="14_ir15t"]
+
+[node name="Game" type="Control" unique_id=1162057144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gee14")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2040715363]
+position = Vector2(793, 435.5)
+scale = Vector2(0.6596327, 0.9406857)
+texture = ExtResource("2_0tnpc")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1338833677]
+position = Vector2(768, 432)
+script = ExtResource("2_dinhu")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1900626923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 243.0
+offset_right = -243.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 6
+
+[node name="HUD" parent="." unique_id=208332840 instance=ExtResource("3_0tnpc")]
+layout_mode = 1
+
+[node name="StartMenu" type="Control" parent="." unique_id=1433315870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_kvpfn")
+
+[node name="ColorRect" type="ColorRect" parent="StartMenu" unique_id=1690642763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -49.0
+offset_top = -62.0
+offset_right = 87.0
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7411765)
+
+[node name="KeepInMindV4" type="Sprite2D" parent="StartMenu" unique_id=1377454578]
+position = Vector2(795, 429)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_0tnpc")
+
+[node name="button1" type="TextureButton" parent="StartMenu" unique_id=1583591989]
+layout_mode = 0
+offset_left = 742.0
+offset_top = 527.0
+offset_right = 1063.0
+offset_bottom = 848.0
+scale = Vector2(0.8, 0.8)
+toggle_mode = true
+texture_normal = ExtResource("6_kvuet")
+texture_pressed = ExtResource("7_trtic")
+texture_hover = ExtResource("9_vtaks")
+stretch_mode = 0
+
+[node name="button2" type="TextureButton" parent="StartMenu" unique_id=1121558414]
+layout_mode = 0
+offset_left = 410.00003
+offset_top = 451.00003
+offset_right = 731.0
+offset_bottom = 772.0
+rotation = -0.7853982
+scale = Vector2(0.8, 0.8)
+toggle_mode = true
+texture_normal = ExtResource("6_kvuet")
+texture_pressed = ExtResource("10_vtaks")
+texture_hover = ExtResource("9_vtaks")
+stretch_mode = 0
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=38920216]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=1615774696]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7411765)
+
+[node name="wonLost" type="Label" parent="GameOverScreen" unique_id=330166451]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -339.0
+offset_top = 111.0
+offset_right = 339.0
+offset_bottom = 221.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("10_kvpfn")
+theme_override_font_sizes/font_size = 66
+text = "you couldn't handle 
+the time you were given..."
+horizontal_alignment = 1
+
+[node name="tryAgain" type="Button" parent="GameOverScreen/wonLost" unique_id=1737332589]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -356.5
+offset_top = 152.5
+offset_right = 356.5
+offset_bottom = 339.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("11_kvpfn")
+theme_override_font_sizes/font_size = 111
+text = "then it's TIME to 
+spend some favor!"
+flat = true
+
+[node name="Shop" type="CanvasLayer" parent="." unique_id=1020901669]
+visible = false
+
+[node name="ShopBackground" type="Sprite2D" parent="Shop" unique_id=37487426]
+position = Vector2(776, 440)
+texture = ExtResource("13_trtic")
+
+[node name="TextureButton" type="TextureButton" parent="Shop" unique_id=1739710557]
+offset_left = 147.0
+offset_top = 178.0
+offset_right = 445.0
+offset_bottom = 455.0
+texture_normal = ExtResource("14_ir15t")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Shop/TextureButton" unique_id=1079390100]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 271.0
+offset_right = 270.0
+offset_bottom = 379.0
+
+[connection signal="pressed" from="StartMenu/button1" to="StartMenu" method="_on_button_1_pressed"]
+[connection signal="pressed" from="StartMenu/button2" to="StartMenu" method="_on_button_2_pressed"]
+[connection signal="pressed" from="GameOverScreen/wonLost/tryAgain" to="." method="_on_try_again_pressed"]

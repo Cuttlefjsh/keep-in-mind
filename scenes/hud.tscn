@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://ja1xgkr3nn62"]
+
+[ext_resource type="Texture2D" uid="uid://e12kqm0cdwv8" path="res://art/icon_cog85x75.png" id="1_ahhtf"]
+[ext_resource type="Theme" uid="uid://nwrxpaas3i5i" path="res://new_theme.tres" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://cktbysk0cjjqm" path="res://art/redEyeBluePrint.png" id="2_047uy"]
+[ext_resource type="Texture2D" uid="uid://5lfm2dfauy3s" path="res://art/redEyeLovesYou.png" id="4_5pdws"]
+[ext_resource type="Texture2D" uid="uid://cbsf7po27j6jh" path="res://art/Eye.png" id="4_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://bk6pejm0f20ys" path="res://art/EyeClosed.png" id="5_047uy"]
+
+[node name="HUD" type="Control" unique_id=208332840]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_oo0fn")
+
+[node name="ButtonsPanellLeft" type="Panel" parent="." unique_id=1213751040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 297.0
+offset_right = -1328.0
+offset_bottom = 99.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ButtonPatMe" type="TextureButton" parent="ButtonsPanellLeft" unique_id=114957586]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.259
+anchor_right = 0.5
+anchor_bottom = 0.259
+offset_left = -90.0
+offset_top = -82.49402
+offset_right = 90.000046
+offset_bottom = 97.506
+grow_horizontal = 2
+toggle_mode = true
+texture_normal = ExtResource("2_047uy")
+texture_pressed = ExtResource("4_5pdws")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="LabelPatMe" type="Label" parent="ButtonsPanellLeft/ButtonPatMe" unique_id=1491927938]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.014
+anchor_right = 1.014
+anchor_bottom = 1.0
+offset_left = 220.52
+offset_top = -21.0
+offset_right = 413.47995
+offset_bottom = -106.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "pat me for more favor!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelPanelLeft" type="Panel" parent="." unique_id=645693767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -44.0
+offset_right = -1328.0
+offset_bottom = -575.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SectionsLeft" type="VBoxContainer" parent="LabelPanelLeft" unique_id=737491286]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelSeconds" type="Label" parent="LabelPanelLeft/SectionsLeft" unique_id=1375680623]
+layout_mode = 2
+size_flags_vertical = 3
+text = "time left"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Seconds" type="Label" parent="LabelPanelLeft/SectionsLeft" unique_id=1854924453]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 111
+text = "??"
+horizontal_alignment = 1
+
+[node name="ButtonsPanelRight" type="Panel" parent="." unique_id=1455633314]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.9990001
+anchor_bottom = 1.0
+offset_left = 1319.0
+offset_top = 297.0
+offset_right = -27.464111
+offset_bottom = 99.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ButtonEye" type="TextureButton" parent="ButtonsPanelRight" unique_id=436348792]
+custom_minimum_size = Vector2(166, 166)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.28800002
+anchor_right = 0.5
+anchor_bottom = 0.28800002
+offset_left = -82.0
+offset_top = -165.80801
+offset_right = 84.0
+offset_bottom = 0.19198608
+toggle_mode = true
+texture_normal = ExtResource("4_uo2fv")
+texture_disabled = ExtResource("5_047uy")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Settings" type="TextureButton" parent="ButtonsPanelRight" unique_id=43592244]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.72300005
+anchor_right = 0.5
+anchor_bottom = 0.72300005
+offset_left = -42.5
+offset_top = -37.518036
+offset_right = 42.5
+offset_bottom = 37.481964
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 0
+texture_normal = ExtResource("1_ahhtf")
+stretch_mode = 0
+
+[node name="LabelPanelRight" type="Panel" parent="." unique_id=539281240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1316.0
+offset_top = -44.0
+offset_right = -32.0
+offset_bottom = -575.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SectionsRight" type="VBoxContainer" parent="LabelPanelRight" unique_id=886038636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LabelFavor" type="Label" parent="LabelPanelRight/SectionsRight" unique_id=276753971]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+text = "favor"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Favor" type="Label" parent="LabelPanelRight/SectionsRight" unique_id=606092041]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_font_sizes/font_size = 111
+text = "??"
+horizontal_alignment = 1
